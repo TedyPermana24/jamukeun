@@ -1,26 +1,204 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Herbal theme colors: Emerald Green, Sage, Earthy Brown, Cream */
+  --background: oklch(0.98 0.01 85); /* Cream */
+  --foreground: oklch(0.2 0.02 70); /* Dark brown */
+  --card: oklch(1 0 0); /* Pure white */
+  --card-foreground: oklch(0.2 0.02 70);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 70);
+
+  /* Primary: Emerald Green */
+  --primary: oklch(0.5 0.15 145);
+  --primary-foreground: oklch(0.98 0.01 85);
+
+  /* Secondary: Sage Green */
+  --secondary: oklch(0.65 0.08 155);
+  --secondary-foreground: oklch(1 0 0);
+
+  /* Accent: Earthy Brown */
+  --accent: oklch(0.55 0.1 45);
+  --accent-foreground: oklch(0.98 0.01 85);
+
+  --muted: oklch(0.87 0.02 100);
+  --muted-foreground: oklch(0.5 0.03 70);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+
+  --border: oklch(0.9 0.01 100);
+  --input: oklch(0.95 0.01 100);
+  --ring: oklch(0.5 0.15 145); /* Emerald Green ring */
+
+  --chart-1: oklch(0.5 0.15 145); /* Emerald */
+  --chart-2: oklch(0.65 0.08 155); /* Sage */
+  --chart-3: oklch(0.55 0.1 45); /* Brown */
+  --chart-4: oklch(0.75 0.05 100); /* Light sage */
+  --chart-5: oklch(0.45 0.08 140); /* Dark emerald */
+
+  --radius: 0.625rem;
+
+  /* Glassmorphism effect */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+.dark {
+  --background: oklch(0.15 0.02 70);
+  --foreground: oklch(0.95 0.01 100);
+  --card: oklch(0.2 0.02 70);
+  --card-foreground: oklch(0.95 0.01 100);
+  --popover: oklch(0.2 0.02 70);
+  --popover-foreground: oklch(0.95 0.01 100);
+
+  --primary: oklch(0.65 0.12 145);
+  --primary-foreground: oklch(0.15 0.02 70);
+
+  --secondary: oklch(0.55 0.1 155);
+  --secondary-foreground: oklch(0.15 0.02 70);
+
+  --accent: oklch(0.7 0.08 45);
+  --accent-foreground: oklch(0.15 0.02 70);
+
+  --muted: oklch(0.3 0.02 70);
+  --muted-foreground: oklch(0.7 0.03 100);
+
+  --border: oklch(0.3 0.02 70);
+  --input: oklch(0.25 0.02 70);
+  --ring: oklch(0.65 0.12 145);
+
+  --chart-1: oklch(0.65 0.12 145);
+  --chart-2: oklch(0.55 0.1 155);
+  --chart-3: oklch(0.7 0.08 45);
+  --chart-4: oklch(0.5 0.05 150);
+  --chart-5: oklch(0.75 0.1 140);
+
+  --glass-bg: rgba(0, 0, 0, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--background);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--accent);
+  --color-sidebar-accent-foreground: var(--accent-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Utility classes for glassmorphism navbar */
+.glass-effect {
+  @apply backdrop-blur-xl bg-white/70 dark:bg-black/20 border border-white/20;
+}
+
+.glass-button {
+  @apply bg-white/20 hover:bg-white/30 dark:bg-white/10 dark:hover:bg-white/20 border border-white/30 rounded-lg px-4 py-2 transition-all duration-300;
+}
+
+/* Herbal theme utilities */
+.text-emerald-primary {
+  @apply text-[oklch(0.5_0.15_145)];
+}
+
+.text-sage-secondary {
+  @apply text-[oklch(0.65_0.08_155)];
+}
+
+.text-earthy-accent {
+  @apply text-[oklch(0.55_0.10_45)];
+}
+
+/* Added smooth page transitions and additional animations */
+@layer components {
+  /* Smooth transitions for page navigation */
+  main {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Animated gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-emerald-500 to-emerald-700 bg-clip-text text-transparent;
+  }
+
+  /* Pulse animation for attention-grabbing */
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  .pulse-soft {
+    animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    @apply scroll-smooth;
+  }
+
+  /* Selection color themed */
+  ::selection {
+    @apply bg-emerald-500/20 text-foreground;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-3;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-emerald-500/30 rounded-full hover:bg-emerald-500/50 transition-colors;
+  }
 }
